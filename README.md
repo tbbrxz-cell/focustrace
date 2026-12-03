@@ -2,7 +2,7 @@
 
 A private, on-device study coach. FocusTrace uses the webcam to estimate gaze, blinks, hand-to-face touches, fidgeting, posture and tab switches, then recommends practical tips from a library of 160. Nothing is uploaded, and no video or audio is stored.
 
-Branch `FOCUSTRACE` — standalone site at the repo root.
+Standalone site at the repository root, built from the `FOCUSTRACE` branch. This copy is published at <https://github.com/tbbrxz-cell/focustrace>.
 
 ## Run locally
 
@@ -37,14 +37,20 @@ FocusTrace is an honest proxy, not a medical tool. It says “likely” rather t
 
 ## Deploy
 
-### Netlify
+### Netlify (one click)
 
-1. Push this branch to your own GitHub repository.
-2. In Netlify choose **Add new site → Import an existing project**, pick the repository and the `FOCUSTRACE` branch.
+[Deploy FocusTrace to Netlify](https://app.netlify.com/start/deploy?repository=https://github.com/tbbrxz-cell/focustrace)
+
+Connect GitHub, pick the repository, keep the branch as `main`, and approve. `netlify.toml` already sets the publish directory, WASM/MJS MIME types, cache headers and permissions policy.
+
+### Netlify (manual)
+
+1. Push the folder to your own GitHub repository (this copy lives at `tbbrxz-cell/focustrace`, branch `main`).
+2. In Netlify choose **Add new site → Import an existing project**, pick the repository and branch.
 3. Leave the build command empty and set the publish directory to `.` — `netlify.toml` already does this.
 4. Deploy. Camera access works on the HTTPS URL Netlify gives you.
 
-Alternatively drag the folder into Netlify Drop. Both work because there is no build step.
+Alternatively, zip the folder and drag it into Netlify Drop. Both work because there is no build step.
 
 ## Test checklist
 
