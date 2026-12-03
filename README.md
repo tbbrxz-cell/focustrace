@@ -37,20 +37,18 @@ FocusTrace is an honest proxy, not a medical tool. It says “likely” rather t
 
 ## Deploy
 
-### Netlify (one click)
+### Netlify (recommended)
 
-[Deploy FocusTrace to Netlify](https://app.netlify.com/start/deploy?repository=https://github.com/tbbrxz-cell/focustrace)
+The repository is already at <https://github.com/tbbrxz-cell/focustrace> (branch `main`).
 
-Connect GitHub, pick the repository, keep the branch as `main`, and approve. `netlify.toml` already sets the publish directory, WASM/MJS MIME types, cache headers and permissions policy.
-
-### Netlify (manual)
-
-1. Push the folder to your own GitHub repository (this copy lives at `tbbrxz-cell/focustrace`, branch `main`).
-2. In Netlify choose **Add new site → Import an existing project**, pick the repository and branch.
+1. Log in at <https://app.netlify.com/> and choose **Add new site → Import an existing project**.
+2. Choose GitHub, authorize Netlify, then pick `tbbrxz-cell/focustrace` and branch `main`.
 3. Leave the build command empty and set the publish directory to `.` — `netlify.toml` already does this.
 4. Deploy. Camera access works on the HTTPS URL Netlify gives you.
 
-Alternatively, zip the folder and drag it into Netlify Drop. Both work because there is no build step.
+### Netlify Drop (no GitHub)
+
+Zip the site folder and drag it into <https://app.netlify.com/drop>. There is no build step, so the uploaded folder works as-is.
 
 ## Test checklist
 
