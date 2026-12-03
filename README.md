@@ -1,4 +1,4 @@
-﻿# FocusTrace
+# FocusTrace
 
 A private, on-device study coach. FocusTrace uses the webcam to estimate gaze, blinks, hand-to-face touches, fidgeting, posture and tab switches, then recommends practical tips from a library of 160. Nothing is uploaded, and no video or audio is stored.
 

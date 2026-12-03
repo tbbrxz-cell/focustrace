@@ -1,4 +1,4 @@
-﻿const SHELL = "ft-shell-v1";
+const SHELL = "ft-shell-v1";
 const ASSETS = "ft-assets-v1";
 const SHELL_FILES = [
   "./", "./index.html", "./style.css", "./app.js", "./tips.js",
