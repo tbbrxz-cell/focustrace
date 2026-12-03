@@ -3,7 +3,7 @@ const ASSETS = "ft-assets-v1";
 const SHELL_FILES = [
   "./", "./index.html", "./style.css", "./app.js", "./tips.js",
   "./js/state.js", "./js/detector.js", "./js/coach.js", "./js/render.js",
-  "./manifest.webmanifest", "./icon.svg"
+  "./manifest.webmanifest", "./icon.svg", "./icon-192.png", "./icon-512.png"
 ];
 
 self.addEventListener("install", (event) => {
@@ -40,14 +40,18 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
+  /* Shell: network first so a new app.js is picked up, cache fallback for offline. */
   event.respondWith(
     caches.open(SHELL).then(async (cache) => {
-      const hit = await cache.match(request);
-      const network = fetch(request).then((response) => {
+      try {
+        const response = await fetch(request);
         if (response.ok) cache.put(request, response.clone());
         return response;
-      }).catch(() => hit);
-      return hit || network;
+      } catch {
+        const hit = await cache.match(request);
+        if (hit) return hit;
+        throw new Error("offline and not cached");
+      }
     })
   );
 });

@@ -107,7 +107,10 @@ export function timelineHTML(timeline, duration, fallbackStates) {
     else merged.push({ ...p });
   }
   return merged
-    .map((p) => `<i class="s-${p.state === "tabaway" ? "tab" : p.state === "distracted" ? "dist" : p.state}" style="width:${((p.ms / duration) * 100).toFixed(2)}%"></i>`)
+    .map((p) => {
+      const cls = { focused: "focus", distracted: "dist", drowsy: "drowsy", away: "away", tabaway: "tab" }[p.state] || "focus";
+      return `<i class="s-${cls}" style="width:${((p.ms / duration) * 100).toFixed(2)}%"></i>`;
+    })
     .join("");
 }
 

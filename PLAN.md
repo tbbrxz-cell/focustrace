@@ -1,7 +1,7 @@
 # FocusTrace — build plan and current status
 
 Branch: `FOCUSTRACE` (standalone site at repo root, separate from `FOUNDIT`).
-Status: **work in progress — do not deploy this branch yet.** The UI, detector, tip engine and renderer are written. The orchestration file `app.js` is the remaining piece.
+Status: **complete — `app.js` built, PWA shell, icons, Netlify config and README done. Ready to deploy.**
 
 ---
 
@@ -40,7 +40,7 @@ No CDN is required at runtime. First load is about 13 MB (runtime WASM + face mo
 
 ---
 
-## 3. Remaining: `app.js`
+## 3. Orchestration: `app.js` (built)
 
 `index.html` loads `<script type="module" src="./app.js"></script>`. Create `app.js` at the repo root. It should import the finished modules:
 
@@ -148,7 +148,7 @@ const detector = createDetector({
 
 ---
 
-## 4. Still to add after `app.js`
+## 4. Added after `app.js` (done)
 
 - `manifest.webmanifest` (name FocusTrace, standalone, theme `#0d0f12`, icons).
 - `icon.svg` + `icon-192.png` + `icon-512.png`.
