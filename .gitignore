@@ -1,0 +1,7 @@
+# Local detector test footage (large, not part of the app)
+tests/clips/
+tests/*.jpg
+
+# OS / editor noise
+Thumbs.db
+.DS_Store

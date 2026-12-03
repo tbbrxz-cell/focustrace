@@ -127,11 +127,13 @@ export const STATE_META = {
   starting: { label: "Starting", cls: "state-paused", color: "#9aa0a9" }
 };
 
-/* Thresholds per sensitivity. Lower values = more sensitive. */
+/* Thresholds per sensitivity. Lower values = more sensitive.
+   yaw and pitchDown are degrees away from the measured neutral pose.
+   slouch is a 0..1 score from the posture model. */
 export const THRESHOLDS = {
-  relaxed: { yaw: 0.30, gazeH: 0.62, gazeV: 0.74, noseDown: 0.58, noseUp: 0.02, blink: 0.64, slouch: 1.65 },
-  balanced: { yaw: 0.22, gazeH: 0.46, gazeV: 0.58, noseDown: 0.50, noseUp: 0.06, blink: 0.50, slouch: 1.15 },
-  strict: { yaw: 0.15, gazeH: 0.32, gazeV: 0.42, noseDown: 0.44, noseUp: 0.10, blink: 0.38, slouch: 0.80 }
+  relaxed: { yaw: 24, gazeH: 0.52, gazeV: 0.62, blink: 0.62, slouch: 0.72, pitchDown: 44 },
+  balanced: { yaw: 18, gazeH: 0.40, gazeV: 0.52, blink: 0.50, slouch: 0.58, pitchDown: 38 },
+  strict: { yaw: 13, gazeH: 0.30, gazeV: 0.42, blink: 0.38, slouch: 0.44, pitchDown: 32 }
 };
 
 export function loadSettings() {

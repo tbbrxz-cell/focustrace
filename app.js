@@ -1127,7 +1127,31 @@ document.addEventListener("visibilitychange", () => {
 
 /* ───────── wiring ───────── */
 
+function wireAppbar() {
+  const appbar = $("#appbar");
+  const tabs = $("#nav");
+  if (!appbar) return;
+  let queued = false;
+  const sync = () => {
+    appbar.classList.toggle("is-scrolled", window.scrollY > 6);
+    if (tabs) tabs.classList.toggle("is-overflowing", tabs.scrollWidth > tabs.clientWidth + 2);
+    queued = false;
+  };
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(sync);
+    },
+    { passive: true }
+  );
+  window.addEventListener("resize", sync, { passive: true });
+  sync();
+}
+
 function boot() {
+  wireAppbar();
   syncSettingsUI();
   renderFilterChips(tipCat);
   renderTipLibrary(tipQuery, tipCat);
